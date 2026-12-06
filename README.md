@@ -2,6 +2,11 @@
 
 TaskFlow is a bilingual (English / Arabic) task management web application built with React and Vite. It is a **front-end-only** project: tasks and preferences are saved in the current browser using LocalStorage. There is no backend, real authentication, or cloud synchronization, in line with the task requirements.
 
+## Project Links
+
+- **Live Demo:** https://task-flow-lime-theta.vercel.app/
+- **GitHub Repository:** https://github.com/sama930-wq/TaskFlow
+
 ## Run locally
 
 1. Install Node.js (Node 20.19+ recommended).
