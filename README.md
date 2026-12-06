@@ -91,4 +91,4 @@ Use small, descriptive commits while developing, for example:
 
 ## AI assistance
 
-AI tools were used as a development aid for planning, code review, and implementation suggestions. The project owner should review, test, and be prepared to explain every part of the submitted code, as required by the assignment.
+AI tools were used as a development aid for planning, code review, and implementation suggestions.
