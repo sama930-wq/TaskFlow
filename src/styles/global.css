@@ -1,0 +1,13 @@
+:root {
+  --primary: #6759d6;
+  --primary-dark: #5548c4;
+  --background: #f6f7fb;
+  --surface: #ffffff;
+  --text: #29283d;
+  --muted: #9292a5;
+  --border: #ececf2;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--background); }
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }

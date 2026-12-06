@@ -1,0 +1,13 @@
+import TaskCard from '../components/TaskCard'
+import { CATEGORIES, categoryLabel } from '../utils/taskHelpers'
+
+function Tasks({ tasks, view, setView, t, statusFilter, setStatusFilter, priorityFilter, setPriorityFilter, categoryFilter, setCategoryFilter, onEdit, onDelete, onUpdate, onToggleSubtask }) {
+  const groups = [{ status: 'Pending', label: t.pending }, { status: 'In Progress', label: t.inProgress }, { status: 'Completed', label: t.completed }]
+  return (
+    <section className="tasks-page-card">
+      <div className="task-toolbar"><div className="filter-group"><select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)}><option value="All">{t.allStatuses}</option><option value="Pending">{t.pending}</option><option value="In Progress">{t.inProgress}</option><option value="Completed">{t.completed}</option></select><select value={priorityFilter} onChange={(event) => setPriorityFilter(event.target.value)}><option value="All">{t.allPriorities}</option><option value="High">{t.high}</option><option value="Medium">{t.medium}</option><option value="Low">{t.low}</option></select><select aria-label={t.category} value={categoryFilter} onChange={(event) => setCategoryFilter(event.target.value)}><option value="All">{t.allCategories}</option>{CATEGORIES.map((c) => <option key={c} value={c}>{categoryLabel(t, c)}</option>)}</select></div><div className="view-switcher"><button className={view === 'list' ? 'active' : ''} onClick={() => setView('list')}>☷ {t.list}</button><button className={view === 'kanban' ? 'active' : ''} onClick={() => setView('kanban')}>▥ {t.kanban}</button></div></div>
+      {view === 'kanban' ? <div className="kanban-board">{groups.map((group) => { const groupTasks = tasks.filter((task) => task.status === group.status); return <div className="kanban-column" key={group.status}><div className="kanban-heading"><span className={`status-dot status-${group.status.toLowerCase().replace(' ', '-')}`} />{group.label}<b>{groupTasks.length}</b></div>{groupTasks.map((task) => <TaskCard key={task.id} task={task} t={t} compact onEdit={onEdit} onDelete={onDelete} onUpdate={onUpdate} onToggleSubtask={onToggleSubtask} />)}{!groupTasks.length && <div className="column-empty">{t.noTasksColumn}</div>}</div> })}</div> : tasks.length ? <div className="tasks-list">{tasks.map((task) => <TaskCard key={task.id} task={task} t={t} onEdit={onEdit} onDelete={onDelete} onUpdate={onUpdate} onToggleSubtask={onToggleSubtask} />)}</div> : <div className="empty-state"><span>✦</span><h3>{t.noTasks}</h3><p>{t.emptySubtitle}</p></div>}
+    </section>
+  )
+}
+export default Tasks
