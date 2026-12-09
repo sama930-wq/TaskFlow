@@ -33,7 +33,7 @@ npm run build
 - Personalised welcome banner (time-aware greeting, your name, today's summary).
 - Collapsible sidebar (icon rail on desktop, slide-in drawer on mobile) with remembered state.
 - Smooth motion: page transitions, staggered cards, animated counters and progress, delete/undo animation, and `prefers-reduced-motion` support.
-- Dashboard with total, completed, and in-progress task counts.
+- Dashboard with four live task counters: total, completed, in progress, and pending.
 - Create, edit, delete, and update task status.
 - Required task fields: title, description, priority, status, and due date.
 - Priority levels: Low, Medium, High.
