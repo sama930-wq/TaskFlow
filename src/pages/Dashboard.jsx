@@ -6,7 +6,7 @@ function Dashboard({ userName, language, onAdd, tasks, t, onEdit, onDelete, onUp
   const completed = tasks.filter((task) => task.status === 'Completed').length
   const inProgress = tasks.filter((task) => task.status === 'In Progress').length
   const pending = tasks.filter((task) => task.status === 'Pending').length
-  const stats = [{ label: t.totalTasks, value: tasks.length, icon: '▤', tone: 'violet' }, { label: t.completed, value: completed, icon: '✓', tone: 'green' }, { label: t.inProgress, value: inProgress, icon: '◷', tone: 'blue' }, { label: t.pending, value: pending, icon: '○', tone: 'orange' }]
+  const stats = [{ label: t.totalTasks, value: tasks.length, icon: '▤', tone: 'violet' }, { label: t.completed, value: completed, icon: '✓', tone: 'green' }, { label: t.inProgress, value: inProgress, icon: '◷', tone: 'blue' }]
   const recent = tasks
   const hour = new Date().getHours()
   const greeting = hour < 12 ? t.goodMorning : hour < 18 ? t.goodAfternoon : t.goodEvening
